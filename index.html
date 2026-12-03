@@ -1,0 +1,830 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GATE CSE — Minimal Reader</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #ffffff;
+  --soft: #f8f8f7;
+  --border: #eaeae7;
+  --text: #20211f;
+  --muted: #858780;
+  --accent: #315c48;
+  --accent-soft: #edf3ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* HEADER */
+
+.header {
+  height: 66px;
+  padding: 0 34px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 33px;
+  height: 33px;
+  border: 1px solid var(--text);
+  display: grid;
+  place-items: center;
+  font-family: Manrope, sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.logo-text {
+  font: 700 13px Manrope, sans-serif;
+  letter-spacing: .5px;
+}
+
+.logo-sub {
+  font: 9px "DM Mono", monospace;
+  color: var(--muted);
+  margin-top: 3px;
+  letter-spacing: 1px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-label {
+  font: 10px "DM Mono", monospace;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.header-btn {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  border-radius: 5px;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.header-btn:hover {
+  background: var(--soft);
+}
+
+/* LAYOUT */
+
+.layout {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  min-height: calc(100vh - 66px);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  border-right: 1px solid var(--border);
+  padding: 28px 19px;
+  background: #fff;
+}
+
+.side-top {
+  margin-bottom: 27px;
+}
+
+.side-label {
+  font: 10px "DM Mono", monospace;
+  color: var(--muted);
+  letter-spacing: 1.4px;
+  margin-bottom: 12px;
+}
+
+.side-heading {
+  font: 700 20px Manrope, sans-serif;
+  letter-spacing: -.7px;
+  margin: 0 0 7px;
+}
+
+.side-description {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 10px;
+  margin: 24px 0 22px;
+}
+
+.search span {
+  color: var(--muted);
+}
+
+.search input {
+  border: 0;
+  outline: 0;
+  width: 100%;
+  font-size: 12px;
+  background: transparent;
+  color: var(--text);
+}
+
+.search input::placeholder {
+  color: #a3a49f;
+}
+
+.section-label {
+  display: flex;
+  justify-content: space-between;
+  font: 10px "DM Mono", monospace;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.subject-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.subject {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  padding: 11px 9px;
+  color: #555851;
+  transition: .15s;
+}
+
+.subject:hover {
+  background: var(--soft);
+}
+
+.subject.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.subject-number {
+  font: 10px "DM Mono", monospace;
+  color: #a2a49e;
+  width: 19px;
+}
+
+.subject-name {
+  font-size: 12px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.subject-check {
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.side-bottom {
+  margin-top: 35px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 9px "DM Mono", monospace;
+}
+
+/* READING AREA */
+
+.reader {
+  min-width: 0;
+  padding: 28px 35px 24px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.breadcrumb {
+  font: 10px "DM Mono", monospace;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 26px;
+}
+
+.breadcrumb span {
+  color: var(--text);
+}
+
+.document-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.document-heading h1 {
+  font: 800 29px Manrope, sans-serif;
+  letter-spacing: -1.3px;
+  margin: 0 0 7px;
+}
+
+.document-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.document-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.action {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 9px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.action:hover {
+  background: var(--soft);
+}
+
+/* PDF VIEWER */
+
+.viewer {
+  border: 1px solid var(--border);
+  background: #f7f7f5;
+  flex: 1;
+  min-height: 570px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.viewer-toolbar {
+  height: 43px;
+  padding: 0 15px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pdf-icon {
+  font: 9px "DM Mono", monospace;
+  color: #a84c43;
+  border: 1px solid #e6c7c3;
+  padding: 4px 5px;
+  border-radius: 3px;
+}
+
+.toolbar-right {
+  font: 9px "DM Mono", monospace;
+  color: var(--muted);
+}
+
+.pdf-frame {
+  display: none;
+  width: 100%;
+  flex: 1;
+  min-height: 525px;
+  border: 0;
+  background: #f7f7f5;
+}
+
+.welcome {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 30px;
+}
+
+.welcome-symbol {
+  width: 58px;
+  height: 70px;
+  border: 1px solid #c9ccc6;
+  border-radius: 3px;
+  position: relative;
+  margin-bottom: 25px;
+  background: white;
+}
+
+.welcome-symbol:before,
+.welcome-symbol:after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  height: 1px;
+  width: 32px;
+  background: #d8dad5;
+}
+
+.welcome-symbol:before {
+  top: 25px;
+}
+
+.welcome-symbol:after {
+  top: 33px;
+}
+
+.welcome h2 {
+  font: 700 18px Manrope, sans-serif;
+  margin: 0 0 8px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  max-width: 320px;
+  margin: 0;
+}
+
+.viewer-footer {
+  min-height: 49px;
+  border-top: 1px solid var(--border);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+}
+
+.nav {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 0;
+}
+
+.nav:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.position {
+  color: var(--muted);
+  font: 10px "DM Mono", monospace;
+}
+
+/* FULLSCREEN */
+
+body.fullscreen .header,
+body.fullscreen .sidebar,
+body.fullscreen .breadcrumb,
+body.fullscreen .document-heading,
+body.fullscreen .viewer-toolbar,
+body.fullscreen .viewer-footer {
+  display: none;
+}
+
+body.fullscreen .layout {
+  display: block;
+  min-height: 100vh;
+}
+
+body.fullscreen .reader {
+  padding: 0;
+  height: 100vh;
+}
+
+body.fullscreen .viewer {
+  border: 0;
+  min-height: 100vh;
+}
+
+body.fullscreen .pdf-frame {
+  min-height: 100vh;
+}
+
+body.fullscreen .welcome {
+  min-height: 100vh;
+}
+
+/* MOBILE */
+
+.mobile-menu {
+  display: none;
+}
+
+.overlay {
+  display: none;
+}
+
+@media(max-width: 850px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  .header-label {
+    display: none;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 66px;
+    bottom: 0;
+    left: 0;
+    width: 280px;
+    z-index: 10;
+    transform: translateX(-105%);
+    transition: transform .2s;
+    overflow-y: auto;
+    box-shadow: 8px 0 25px #0000000a;
+  }
+
+  body.menu-open .sidebar {
+    transform: translateX(0);
+  }
+
+  body.menu-open .overlay {
+    display: block;
+    position: fixed;
+    inset: 66px 0 0;
+    background: #0005;
+    z-index: 9;
+  }
+
+  .reader {
+    padding: 22px 16px;
+  }
+
+  .mobile-menu {
+    display: inline-block;
+    margin-right: 9px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 4px;
+    padding: 7px 10px;
+  }
+
+  .document-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .document-heading h1 {
+    font-size: 25px;
+  }
+
+  .viewer {
+    min-height: 65vh;
+  }
+
+  .pdf-frame {
+    min-height: 65vh;
+  }
+}
+
+@media(max-width: 480px) {
+  .logo-sub {
+    display: none;
+  }
+
+  .header {
+    height: 58px;
+  }
+
+  .sidebar {
+    top: 58px;
+  }
+
+  body.menu-open .overlay {
+    inset: 58px 0 0;
+  }
+
+  .header-btn {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .document-actions {
+    width: 100%;
+  }
+
+  .document-actions button {
+    flex: 1;
+  }
+
+  .viewer {
+    min-height: 68vh;
+  }
+
+  .pdf-frame {
+    min-height: 68vh;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo-area">
+    <div class="logo">G</div>
+    <div>
+      <div class="logo-text">GATE CSE</div>
+      <div class="logo-sub">PERSONAL STUDY LIBRARY</div>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <span class="header-label">GATE 2027</span>
+    <button class="header-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="side-top">
+      <div class="side-label">YOUR LIBRARY</div>
+      <h2 class="side-heading">Study materials</h2>
+      <p class="side-description">
+        All your GATE CSE subjects, organised in one place.
+      </p>
+    </div>
+
+    <div class="search">
+      <span>⌕</span>
+      <input id="search" placeholder="Search subjects..." autocomplete="off">
+    </div>
+
+    <div class="section-label">
+      <span>SUBJECTS</span>
+      <span id="total-count">09</span>
+    </div>
+
+    <nav class="subject-list" id="subject-list"></nav>
+
+    <div class="side-bottom">
+      <span>GATE CSE</span>
+      <span id="read-count">0 OPENED</span>
+    </div>
+  </aside>
+
+  <div class="overlay" onclick="closeMenu()"></div>
+
+  <main class="reader">
+
+    <div class="breadcrumb">
+      <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+      LIBRARY / <span id="breadcrumb">OVERVIEW</span>
+    </div>
+
+    <section class="document-heading">
+      <div>
+        <h1 id="title">Your reading space.</h1>
+        <p id="description">
+          Select a subject from the left to open its study material.
+        </p>
+      </div>
+
+      <div class="document-actions">
+        <button class="action" onclick="openDrive()">↗ Open in Drive</button>
+        <button class="action" onclick="toggleFullscreen()">⛶ Expand reader</button>
+      </div>
+    </section>
+
+    <section class="viewer">
+
+      <div class="viewer-toolbar">
+        <div class="toolbar-left">
+          <span class="pdf-icon">PDF</span>
+          <span id="file-name">No document selected</span>
+        </div>
+        <div class="toolbar-right" id="viewer-status">READY</div>
+      </div>
+
+      <div class="welcome" id="welcome">
+        <div class="welcome-symbol"></div>
+        <h2>Nothing to distract you.</h2>
+        <p>
+          Choose a subject to begin reading. Your PDF will appear
+          here in a clean, distraction-free workspace.
+        </p>
+      </div>
+
+      <iframe
+        id="pdf-frame"
+        class="pdf-frame"
+        title="GATE CSE PDF reader"
+        allow="autoplay">
+      </iframe>
+
+      <div class="viewer-footer">
+        <button class="nav" id="previous" onclick="move(-1)" disabled>
+          ← Previous
+        </button>
+        <span class="position" id="position">NO DOCUMENT</span>
+        <button class="nav" id="next" onclick="move(1)" disabled>
+          Next →
+        </button>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<script>
+const subjects = [
+  { name: "Algorithms", code: "ALGO", id: "1-TKTlO7ucUMM0m6jUhBUAoiuy1i3FHal" },
+  { name: "Compiler Design", code: "CD", id: "1O8Q-jEK9pPQFZtBVv5xNmB7S9EbzLEQb" },
+  { name: "Computer Networks", code: "CN", id: "1O8Q-jEK9pPQFZtBVv5xNmB7S9EbzLEQb" },
+  { name: "Computer Organization", code: "COA", id: "125WjXOYmDc5nGebNjTN6_AUEKGLHHXMu" },
+  { name: "Database Management", code: "DBMS", id: "1YnyYsvRqzSbXlhi7VJ-gdyg-6C15Lc6S" },
+  { name: "Digital Logic", code: "DL", id: "1YuO7R9KseU90a-X_vK0uHB2YakhS1rX8" },
+  { name: "Operating Systems", code: "OS", id: "1wQwdCKbr2_c96-5QONKYAsHRzniFzxcS" },
+  { name: "Programming & Data Structures", code: "PDS", id: "1_4KhBmNkwnP5m3bdyoxmGfmn9yht5blp" },
+  { name: "Theory of Computation", code: "TOC", id: "167GKJNlJW_Ll7v_0MSNWJUYOBHMwJVDO" }
+];
+
+let activeIndex = -1;
+const opened = new Set();
+
+const list = document.getElementById("subject-list");
+const frame = document.getElementById("pdf-frame");
+const welcome = document.getElementById("welcome");
+
+function renderSubjects(filter = "") {
+  list.innerHTML = "";
+
+  subjects.forEach((subject, index) => {
+    const matches =
+      subject.name.toLowerCase().includes(filter.toLowerCase()) ||
+      subject.code.toLowerCase().includes(filter.toLowerCase());
+
+    if (!matches) return;
+
+    const button = document.createElement("button");
+    button.className = "subject" +
+      (activeIndex === index ? " active" : "");
+
+    const number = document.createElement("span");
+    number.className = "subject-number";
+    number.textContent = String(index + 1).padStart(2, "0");
+
+    const name = document.createElement("span");
+    name.className = "subject-name";
+    name.textContent = subject.name;
+
+    const check = document.createElement("span");
+    check.className = "subject-check";
+    check.textContent = opened.has(index) ? "✓" : "";
+
+    button.append(number, name, check);
+    button.addEventListener("click", () => selectSubject(index));
+
+    list.appendChild(button);
+  });
+}
+
+function selectSubject(index) {
+  const subject = subjects[index];
+  activeIndex = index;
+  opened.add(index);
+
+  frame.src = `https://drive.google.com/file/d/${subject.id}/preview`;
+  frame.style.display = "block";
+  welcome.style.display = "none";
+
+  document.getElementById("title").textContent = subject.name;
+  document.getElementById("description").textContent =
+    `GATE CSE 2027 · ${subject.code} · Study material`;
+
+  document.getElementById("breadcrumb").textContent = subject.code;
+  document.getElementById("file-name").textContent = subject.name;
+  document.getElementById("viewer-status").textContent = "DRIVE PREVIEW";
+
+  document.getElementById("position").textContent =
+    `${String(index + 1).padStart(2, "0")} / ${subjects.length}`;
+
+  document.getElementById("previous").disabled = index === 0;
+  document.getElementById("next").disabled =
+    index === subjects.length - 1;
+
+  document.getElementById("read-count").textContent =
+    `${opened.size} OPENED`;
+
+  renderSubjects(document.getElementById("search").value);
+  closeMenu();
+}
+
+function move(direction) {
+  const target = activeIndex + direction;
+  if (target >= 0 && target < subjects.length) {
+    selectSubject(target);
+  }
+}
+
+function openDrive() {
+  if (activeIndex < 0) return;
+
+  window.open(
+    `https://drive.google.com/file/d/${subjects[activeIndex].id}/view`,
+    "_blank"
+  );
+}
+
+function toggleFullscreen() {
+  document.body.classList.toggle("fullscreen");
+}
+
+function toggleMenu() {
+  document.body.classList.toggle("menu-open");
+}
+
+function closeMenu() {
+  document.body.classList.remove("menu-open");
+}
+
+document.getElementById("search").addEventListener("input", event => {
+  renderSubjects(event.target.value);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.target.tagName === "INPUT") return;
+
+  if (event.key === "ArrowRight") move(1);
+  if (event.key === "ArrowLeft") move(-1);
+  if (event.key === "Escape") {
+    closeMenu();
+    document.body.classList.remove("fullscreen");
+  }
+});
+
+renderSubjects();
+document.getElementById("total-count").textContent =
+  String(subjects.length).padStart(2, "0");
+</script>
+
+</body>
+</html>
