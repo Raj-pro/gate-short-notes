@@ -19,9 +19,7 @@
   --accent-soft: #edf3ef;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -30,13 +28,8 @@ body {
   font-family: "DM Sans", sans-serif;
 }
 
-button, input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+button, input { font: inherit; }
+button { cursor: pointer; }
 
 /* HEADER */
 
@@ -101,7 +94,8 @@ button {
   font-weight: 600;
 }
 
-.header-btn:hover {
+.header-btn:hover,
+.action:hover {
   background: var(--soft);
 }
 
@@ -121,9 +115,7 @@ button {
   background: #fff;
 }
 
-.side-top {
-  margin-bottom: 27px;
-}
+.side-top { margin-bottom: 27px; }
 
 .side-label {
   font: 10px "DM Mono", monospace;
@@ -155,9 +147,7 @@ button {
   margin: 24px 0 22px;
 }
 
-.search span {
-  color: var(--muted);
-}
+.search span { color: var(--muted); }
 
 .search input {
   border: 0;
@@ -168,9 +158,7 @@ button {
   color: var(--text);
 }
 
-.search input::placeholder {
-  color: #a3a49f;
-}
+.search input::placeholder { color: #a3a49f; }
 
 .section-label {
   display: flex;
@@ -201,9 +189,7 @@ button {
   transition: .15s;
 }
 
-.subject:hover {
-  background: var(--soft);
-}
+.subject:hover { background: var(--soft); }
 
 .subject.active {
   background: var(--accent-soft);
@@ -237,7 +223,7 @@ button {
   font: 9px "DM Mono", monospace;
 }
 
-/* READING AREA */
+/* READER */
 
 .reader {
   min-width: 0;
@@ -254,9 +240,7 @@ button {
   margin-bottom: 26px;
 }
 
-.breadcrumb span {
-  color: var(--text);
-}
+.breadcrumb span { color: var(--text); }
 
 .document-heading {
   display: flex;
@@ -294,11 +278,7 @@ button {
   color: var(--text);
 }
 
-.action:hover {
-  background: var(--soft);
-}
-
-/* PDF VIEWER */
+/* VIEWER */
 
 .viewer {
   border: 1px solid var(--border);
@@ -381,13 +361,8 @@ button {
   background: #d8dad5;
 }
 
-.welcome-symbol:before {
-  top: 25px;
-}
-
-.welcome-symbol:after {
-  top: 33px;
-}
+.welcome-symbol:before { top: 25px; }
+.welcome-symbol:after { top: 33px; }
 
 .welcome h2 {
   font: 700 18px Manrope, sans-serif;
@@ -431,7 +406,11 @@ button {
   font: 10px "DM Mono", monospace;
 }
 
-/* FULLSCREEN */
+/* FULLSCREEN READER */
+
+body.fullscreen {
+  overflow: hidden;
+}
 
 body.fullscreen .header,
 body.fullscreen .sidebar,
@@ -445,20 +424,25 @@ body.fullscreen .viewer-footer {
 body.fullscreen .layout {
   display: block;
   min-height: 100vh;
+  height: 100vh;
 }
 
 body.fullscreen .reader {
   padding: 0;
   height: 100vh;
+  width: 100%;
 }
 
 body.fullscreen .viewer {
   border: 0;
+  border-radius: 0;
   min-height: 100vh;
+  height: 100vh;
 }
 
 body.fullscreen .pdf-frame {
   min-height: 100vh;
+  height: 100vh;
 }
 
 body.fullscreen .welcome {
@@ -471,22 +455,12 @@ body.fullscreen .welcome {
   display: none;
 }
 
-.overlay {
-  display: none;
-}
+.overlay { display: none; }
 
 @media(max-width: 850px) {
-  .header {
-    padding: 0 16px;
-  }
-
-  .header-label {
-    display: none;
-  }
-
-  .layout {
-    display: block;
-  }
+  .header { padding: 0 16px; }
+  .header-label { display: none; }
+  .layout { display: block; }
 
   .sidebar {
     position: fixed;
@@ -513,9 +487,7 @@ body.fullscreen .welcome {
     z-index: 9;
   }
 
-  .reader {
-    padding: 22px 16px;
-  }
+  .reader { padding: 22px 16px; }
 
   .mobile-menu {
     display: inline-block;
@@ -531,31 +503,15 @@ body.fullscreen .welcome {
     flex-direction: column;
   }
 
-  .document-heading h1 {
-    font-size: 25px;
-  }
-
-  .viewer {
-    min-height: 65vh;
-  }
-
-  .pdf-frame {
-    min-height: 65vh;
-  }
+  .document-heading h1 { font-size: 25px; }
+  .viewer { min-height: 65vh; }
+  .pdf-frame { min-height: 65vh; }
 }
 
 @media(max-width: 480px) {
-  .logo-sub {
-    display: none;
-  }
-
-  .header {
-    height: 58px;
-  }
-
-  .sidebar {
-    top: 58px;
-  }
+  .logo-sub { display: none; }
+  .header { height: 58px; }
+  .sidebar { top: 58px; }
 
   body.menu-open .overlay {
     inset: 58px 0 0;
@@ -566,21 +522,10 @@ body.fullscreen .welcome {
     font-size: 10px;
   }
 
-  .document-actions {
-    width: 100%;
-  }
-
-  .document-actions button {
-    flex: 1;
-  }
-
-  .viewer {
-    min-height: 68vh;
-  }
-
-  .pdf-frame {
-    min-height: 68vh;
-  }
+  .document-actions { width: 100%; }
+  .document-actions button { flex: 1; }
+  .viewer { min-height: 68vh; }
+  .pdf-frame { min-height: 68vh; }
 }
 </style>
 </head>
@@ -598,7 +543,9 @@ body.fullscreen .welcome {
 
   <div class="header-right">
     <span class="header-label">GATE 2027</span>
-    <button class="header-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+    <button class="header-btn" onclick="toggleFullscreen()">
+      ⛶ Expand reader
+    </button>
   </div>
 </header>
 
@@ -650,7 +597,9 @@ body.fullscreen .welcome {
 
       <div class="document-actions">
         <button class="action" onclick="openDrive()">↗ Open in Drive</button>
-        <button class="action" onclick="toggleFullscreen()">⛶ Expand reader</button>
+        <button class="action" id="reader-toggle" onclick="toggleFullscreen()">
+          ⛶ Expand reader
+        </button>
       </div>
     </section>
 
@@ -713,6 +662,7 @@ const opened = new Set();
 const list = document.getElementById("subject-list");
 const frame = document.getElementById("pdf-frame");
 const welcome = document.getElementById("welcome");
+const readerToggle = document.getElementById("reader-toggle");
 
 function renderSubjects(filter = "") {
   list.innerHTML = "";
@@ -780,6 +730,7 @@ function selectSubject(index) {
 
 function move(direction) {
   const target = activeIndex + direction;
+
   if (target >= 0 && target < subjects.length) {
     selectSubject(target);
   }
@@ -794,9 +745,23 @@ function openDrive() {
   );
 }
 
+/* EXPAND / MINIMISE READER */
+
 function toggleFullscreen() {
-  document.body.classList.toggle("fullscreen");
+  const isFullscreen =
+    document.body.classList.toggle("fullscreen");
+
+  readerToggle.textContent = isFullscreen
+    ? "↙ Minimise reader"
+    : "⛶ Expand reader";
 }
+
+function exitFullscreen() {
+  document.body.classList.remove("fullscreen");
+  readerToggle.textContent = "⛶ Expand reader";
+}
+
+/* MOBILE SIDEBAR */
 
 function toggleMenu() {
   document.body.classList.toggle("menu-open");
@@ -806,22 +771,31 @@ function closeMenu() {
   document.body.classList.remove("menu-open");
 }
 
+/* SEARCH */
+
 document.getElementById("search").addEventListener("input", event => {
   renderSubjects(event.target.value);
 });
+
+/* KEYBOARD CONTROLS */
 
 document.addEventListener("keydown", event => {
   if (event.target.tagName === "INPUT") return;
 
   if (event.key === "ArrowRight") move(1);
   if (event.key === "ArrowLeft") move(-1);
+
   if (event.key === "Escape") {
     closeMenu();
-    document.body.classList.remove("fullscreen");
+
+    if (document.body.classList.contains("fullscreen")) {
+      exitFullscreen();
+    }
   }
 });
 
 renderSubjects();
+
 document.getElementById("total-count").textContent =
   String(subjects.length).padStart(2, "0");
 </script>
